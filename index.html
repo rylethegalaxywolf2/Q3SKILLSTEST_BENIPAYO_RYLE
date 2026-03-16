@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+
+.container{
+    display:flex;
+    background: rgba(255,255,255,0.15);
+    padding:30px;
+    border-radius:10px;
+    backdrop-filter: blur(8px);
+    gap:40px;
+}
+
+
+.profile-section{
+    text-align:center;
+}
+
+#profilePreview{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    background:#ccc;
+    margin-bottom:10px;
+}
+
+button{
+    padding:10px;
+    border:none;
+    background:#1fb6d9;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    width:100%;
+}
+
+button:hover{
+    background:#149bb8;
+}
+
+
+.form-section{
+    width:250px;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin:6px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+h2{
+    margin-top:0;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+<div class="profile-section">
+
+<img id="profilePreview" src="https://via.placeholder.com/120">
+
+<input type="file" id="pfp">
+
+<button onclick="uploadPFP()">Upload Photo</button>
+
+</div>
+
+
+
+<div class="form-section">
+
+<h2>REGISTRATION</h2>
+
+<input type="text" id="fname" placeholder="First Name">
+<input type="text" id="lname" placeholder="Last Name">
+
+<input type="number" id="age" placeholder="Age">
+<input type="text" id="contact" placeholder="Contact Number">
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="text" id="username" placeholder="Enter your username">
+<input type="password" id="password" placeholder="Enter your password">
+
+<button onclick="createAccount()">Create my account</button>
+
+</div>
+
+</div>
+
+<script>
+
+
+
+function uploadPFP(){
+
+let fileInput = document.getElementById("pfp");
+let preview = document.getElementById("profilePreview");
+
+let file = fileInput.files[0];
+
+if(file){
+
+let reader = new FileReader();
+
+reader.onload = function(e){
+preview.src = e.target.result;
+};
+
+reader.readAsDataURL(file);
+
+alert("Your profile pic has been uploaded.");
+
+}
+
+}
+
+
+function createAccount(){
+
+let fname = document.getElementById("fname").value;
+let lname = document.getElementById("lname").value;
+let age = document.getElementById("age").value;
+
+alert("Account created for " + fname + " " + lname + ". Age: " + age);
+
+}
+
+</script>
+
+</body>
+</html>
